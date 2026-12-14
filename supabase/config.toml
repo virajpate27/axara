@@ -1,0 +1,13 @@
+project_id = "YOUR_SUPABASE_PROJECT_REF"  # set to your own project ref (or use `supabase link`)
+
+[functions.send-inquiry-reply]
+verify_jwt = false
+
+[functions.send-signup-otp]
+verify_jwt = false
+
+[functions.send-announcement-email]
+verify_jwt = false
+
+[functions.dev-admin]
+verify_jwt = true

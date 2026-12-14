@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Musical Classes Management System - Design System */
+
+@layer base {
+  :root {
+    /* Core palette - Elegant Navy & Gold */
+    --background: 40 30% 97%;
+    --foreground: 230 25% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 18%;
+
+    /* Navy Blue Primary */
+    --primary: 230 35% 22%;
+    --primary-foreground: 40 30% 97%;
+
+    /* Warm Gold Accent */
+    --secondary: 40 60% 50%;
+    --secondary-foreground: 230 35% 15%;
+
+    /* Cream Muted */
+    --muted: 40 20% 93%;
+    --muted-foreground: 230 15% 45%;
+
+    /* Gold Accent */
+    --accent: 40 70% 55%;
+    --accent-foreground: 230 35% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 40 60% 50%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 230 35% 18%;
+    --sidebar-foreground: 40 30% 95%;
+    --sidebar-primary: 40 60% 50%;
+    --sidebar-primary-foreground: 230 35% 15%;
+    --sidebar-accent: 230 30% 25%;
+    --sidebar-accent-foreground: 40 30% 95%;
+    --sidebar-border: 230 25% 28%;
+    --sidebar-ring: 40 60% 50%;
+
+    /* Custom tokens for Musical theme */
+    --gold: 40 60% 50%;
+    --gold-light: 40 65% 65%;
+    --gold-dark: 40 55% 40%;
+    --navy: 230 35% 22%;
+    --navy-light: 230 30% 32%;
+    --navy-dark: 230 40% 12%;
+    --cream: 40 30% 97%;
+    --cream-dark: 40 25% 92%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(230 35% 18%) 0%, hsl(230 40% 28%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(40 60% 50%) 0%, hsl(40 70% 60%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(40 25% 98%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px -2px hsl(230 35% 22% / 0.08);
+    --shadow-md: 0 8px 24px -4px hsl(230 35% 22% / 0.12);
+    --shadow-lg: 0 16px 48px -8px hsl(230 35% 22% / 0.16);
+    --shadow-gold: 0 8px 32px -8px hsl(40 60% 50% / 0.4);
+  }
+
+  .dark {
+    --background: 230 35% 10%;
+    --foreground: 40 30% 95%;
+
+    --card: 230 30% 14%;
+    --card-foreground: 40 30% 95%;
+
+    --popover: 230 30% 14%;
+    --popover-foreground: 40 30% 95%;
+
+    --primary: 40 60% 55%;
+    --primary-foreground: 230 35% 12%;
+
+    --secondary: 230 25% 20%;
+    --secondary-foreground: 40 30% 95%;
+
+    --muted: 230 25% 18%;
+    --muted-foreground: 40 20% 65%;
+
+    --accent: 40 60% 50%;
+    --accent-foreground: 230 35% 12%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 25% 22%;
+    --input: 230 25% 22%;
+    --ring: 40 60% 50%;
+
+    --sidebar-background: 230 40% 8%;
+    --sidebar-foreground: 40 30% 95%;
+    --sidebar-primary: 40 60% 55%;
+    --sidebar-primary-foreground: 230 35% 12%;
+    --sidebar-accent: 230 30% 15%;
+    --sidebar-accent-foreground: 40 30% 95%;
+    --sidebar-border: 230 25% 18%;
+    --sidebar-ring: 40 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(40 60% 50%) 0%, hsl(40 70% 65%) 100%);
+  }
+
+  .bg-hero-pattern {
+    background-image: 
+      radial-gradient(circle at 20% 80%, hsl(40 60% 50% / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsl(40 60% 50% / 0.08) 0%, transparent 50%),
+      linear-gradient(135deg, hsl(230 35% 18%) 0%, hsl(230 40% 25%) 100%);
+  }
+
+  .card-musical {
+    @apply bg-card rounded-xl border border-border/50 shadow-md transition-all duration-300;
+    background: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(40 25% 98%) 100%);
+  }
+
+  .card-musical:hover {
+    @apply shadow-lg -translate-y-1;
+    box-shadow: 0 16px 48px -8px hsl(40 60% 50% / 0.15);
+  }
+
+  .btn-gold {
+    @apply bg-gradient-to-r from-gold to-gold-light text-navy-dark font-semibold px-6 py-3 rounded-lg shadow-md transition-all duration-300;
+  }
+
+  .btn-gold:hover {
+    @apply shadow-lg scale-105;
+    box-shadow: 0 8px 32px -8px hsl(40 60% 50% / 0.5);
+  }
+
+  .nav-link {
+    @apply relative text-foreground/80 hover:text-foreground transition-colors duration-200;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-bold text-foreground mb-4;
+  }
+
+  .section-subheading {
+    @apply text-lg text-muted-foreground max-w-2xl mx-auto;
+  }
+
+  .input-musical {
+    @apply w-full px-4 py-3 rounded-lg border border-border bg-background/50 focus:ring-2 focus:ring-accent focus:border-accent transition-all duration-200;
+  }
+
+  .glass-card {
+    @apply backdrop-blur-md bg-white/80 border border-white/20 rounded-2xl shadow-lg;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-600 { animation-delay: 600ms; }
+}
